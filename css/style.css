@@ -377,3 +377,185 @@ footer span {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* ===== TELA DE LOGIN ADMINISTRATIVO ===== */
+
+.pagina-login {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #eee8ff, #faf7ff, #fceefa);
+  font-family: Arial, sans-serif;
+}
+
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  box-sizing: border-box;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: white;
+  padding: 40px;
+  border-radius: 22px;
+  box-shadow: 0 12px 35px rgba(70, 40, 110, 0.13);
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.login-icone {
+  font-size: 55px;
+  margin-bottom: 12px;
+}
+
+.login-card h1 {
+  color: #56358b;
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+.login-subtitulo {
+  color: #8b75a8;
+  margin-top: 0;
+}
+
+.login-divisor {
+  height: 3px;
+  width: 65px;
+  background: #b69add;
+  margin: 25px auto;
+  border-radius: 10px;
+}
+
+.login-card h2 {
+  color: #38264f;
+  margin-bottom: 8px;
+}
+
+.login-descricao {
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.login-card form {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 10px;
+}
+
+.login-card label {
+  color: #49365f;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d9cce9;
+  border-radius: 9px;
+  box-sizing: border-box;
+  font-size: 15px;
+  outline: none;
+}
+
+.login-card input:focus {
+  border-color: #8964bb;
+  box-shadow: 0 0 0 3px rgba(137, 100, 187, 0.12);
+}
+
+.botao-login {
+  margin-top: 18px;
+  padding: 14px;
+  border: none;
+  border-radius: 9px;
+  background: #7650a8;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.botao-login:hover {
+  background: #593987;
+  transform: translateY(-2px);
+}
+
+.login-card .mensagem {
+  font-size: 14px;
+  margin-top: 12px;
+}
+
+.voltar-catalogo {
+  display: inline-block;
+  margin-top: 22px;
+  color: #7650a8;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.voltar-catalogo:hover {
+  text-decoration: underline;
+}
+
+.login-footer {
+  color: #8b7a9b;
+  font-size: 13px;
+  margin-top: 25px;
+}
+
+@media (max-width: 480px) {
+  .login-card {
+      padding: 28px 22px;
+  }
+}
+
+
+/* ===== QR CODE ===== */
+
+.area-qrcode {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 25px auto;
+  min-height: 20px;
+}
+
+.area-qrcode img,
+.area-qrcode canvas {
+  max-width: 100%;
+  border: 10px solid white;
+  border-radius: 12px;
+}
+
+.botao-baixar {
+  width: 100%;
+  padding: 13px;
+  border: 2px solid #7650a8;
+  border-radius: 9px;
+  background: white;
+  color: #7650a8;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.botao-baixar:hover {
+  background: #f1eaff;
+}
+
+#mensagem-qrcode {
+  color: #684493;
+  font-size: 14px;
+  margin-top: 15px;
+}
+

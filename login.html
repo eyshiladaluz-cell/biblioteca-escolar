@@ -1,28 +1,70 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Entrar - Biblioteca</title>
-  <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrador | Biblioteca</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-  <header><h1>Área administrativa</h1></header>
-  <main>
-    <section>
-      <h2>Identificação</h2>
-      <form id="form-login">
-        <label for="email">E-mail</label>
-        <input id="email" type="email" required>
-        <label for="senha">Senha</label>
-        <input id="senha" type="password" required>
-        <button type="submit">Entrar</button>
-      </form>
-      <p id="mensagem-login" class="mensagem" aria-live="polite"></p>
-      <a href="index.html">Voltar ao catálogo público</a>
-    </section>
-  </main>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="js/config.js"></script>
-  <script src="js/login.js"></script>
+<body class="pagina-login">
+
+    <main class="login-container">
+        <section class="login-card">
+
+            <div class="login-icone">📚</div>
+
+            <h1>Biblioteca Escolar</h1>
+            <p class="login-subtitulo">Painel administrativo</p>
+
+            <div class="login-divisor"></div>
+
+            <h2>Bem-vindo(a)!</h2>
+            <p class="login-descricao">
+                Entre com seus dados para gerenciar a biblioteca.
+            </p>
+
+            <form id="form-login">
+
+                <label for="email">E-mail</label>
+                <input
+                    id="email"
+                    type="email"
+                    placeholder="Digite seu e-mail"
+                    required
+                >
+
+                <label for="senha">Senha</label>
+                <input
+                    id="senha"
+                    type="password"
+                    placeholder="Digite sua senha"
+                    required
+                >
+
+                <button type="submit" class="botao-login">
+                    Entrar no painel
+                </button>
+
+            </form>
+
+            <p id="mensagem-login" class="mensagem"
+               aria-live="polite"></p>
+
+            <a class="voltar-catalogo" href="index.html">
+                ← Voltar ao catálogo público
+            </a>
+
+        </section>
+
+        <footer class="login-footer">
+            Biblioteca Escolar Online © 2026
+        </footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/login.js"></script>
+
 </body>
+</html>

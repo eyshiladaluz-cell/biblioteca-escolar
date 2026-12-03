@@ -1,29 +1,86 @@
-const campoEndereco = document.getElementById('endereco');
-const areaCodigo = document.getElementById('codigo');
-let gerador = null;
- 
-document.getElementById('gerar').addEventListener('click', () => {
-  const endereco = campoEndereco.value.trim();
-// O endereço do site precisa começar com https:// para gerar o QR Code.
-  if (!endereco.startsWith('https://')) {
-    alert('Cole o endereço público completo, começando por https://');
-    return;
-  }
-  areaCodigo.innerHTML = '';
-  gerador = new QRCode(areaCodigo, {
-    text: endereco,
-    width: 260,
-    height: 260
-  });
+
+const campoEndereco = document.getElementById("endereco");
+const areaCodigo = document.getElementById("codigo");
+const mensagem = document.getElementById("mensagem-qrcode");
+
+let qrGerado = false;
+
+// Gera o QR Code do catálogo público.
+document.getElementById("gerar").addEventListener("click", () => {
+    const endereco = campoEndereco.value.trim();
+
+    if (!endereco) {
+        mensagem.textContent = "Digite o endereço do catálogo.";
+        return;
+    }
+
+    let url;
+
+    try {
+        url = new URL(endereco);
+    } catch {
+        mensagem.textContent = "Digite um endereço válido.";
+        return;
+    }
+
+    if (url.protocol !== "https:") {
+        mensagem.textContent = "Use o endereço público iniciado com https://";
+        return;
+    }
+
+    if (url.pathname.includes("login") ||
+        url.pathname.includes("admin")) {
+        mensagem.textContent =
+            "Use o endereço principal do catálogo, não o login ou administrador.";
+        return;
+    }
+
+    if (typeof QRCode === "undefined") {
+        mensagem.textContent =
+            "Não foi possível carregar o gerador. Confira sua conexão com a internet.";
+        return;
+    }
+
+    areaCodigo.innerHTML = "";
+
+    new QRCode(areaCodigo, {
+        text: url.href,
+        width: 240,
+        height: 240,
+        colorDark: "#38264f",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+    });
+
+    mensagem.textContent = "QR Code gerado com sucesso!";
+    qrGerado = true;
 });
- 
-document.getElementById('baixar').addEventListener('click', () => {
-  const imagem = areaCodigo.querySelector('img');
-  const canvas = areaCodigo.querySelector('canvas');
-  const link = document.createElement('a');
-  if (canvas) link.href = canvas.toDataURL('image/png');
-  else if (imagem) link.href = imagem.src;
-  else { alert('Gere o QR Code primeiro.'); return; }
-  link.download = 'qrcode-catalogo.png';
-  link.click();
+
+// Baixa o QR Code como imagem PNG.
+document.getElementById("baixar").addEventListener("click", () => {
+    if (!qrGerado) {
+        mensagem.textContent = "Gere o QR Code antes de baixar.";
+        return;
+    }
+
+    const canvas = areaCodigo.querySelector("canvas");
+    const imagem = areaCodigo.querySelector("img");
+
+    let linkImagem;
+
+    if (canvas) {
+        linkImagem = canvas.toDataURL("image/png");
+    } else if (imagem) {
+        linkImagem = imagem.src;
+    } else {
+        mensagem.textContent = "Não foi possível encontrar a imagem.";
+        return;
+    }
+
+    const link = document.createElement("a");
+    link.href = linkImagem;
+    link.download = "qrcode-biblioteca.png";
+    link.click();
+
+    mensagem.textContent = "Download iniciado!";
 });
