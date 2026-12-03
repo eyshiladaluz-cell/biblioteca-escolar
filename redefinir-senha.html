@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redefinir senha | Biblioteca</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="pagina-login">
+
+    <main class="login-container">
+        <section class="login-card">
+
+            <div class="login-icone">🔐</div>
+
+            <h1>Biblioteca Escolar</h1>
+            <p class="login-subtitulo">Recuperação de acesso</p>
+
+            <div class="login-divisor"></div>
+
+            <h2>Nova senha</h2>
+            <p class="login-descricao">
+                Digite sua nova senha para acessar a administração.
+            </p>
+
+            <form id="form-nova-senha">
+                <label for="nova-senha">Nova senha</label>
+                <input
+                    id="nova-senha"
+                    type="password"
+                    placeholder="Digite a nova senha"
+                    minlength="8"
+                    required
+                >
+
+                <label for="confirmar-senha">Confirmar nova senha</label>
+                <input
+                    id="confirmar-senha"
+                    type="password"
+                    placeholder="Digite novamente"
+                    minlength="8"
+                    required
+                >
+
+                <button type="submit" class="botao-login">
+                    Salvar nova senha
+                </button>
+            </form>
+
+            <p id="mensagem-senha" aria-live="polite"></p>
+
+            <a href="login.html" class="voltar-catalogo">
+                ← Voltar ao login
+            </a>
+
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/redefinir-senha.js"></script>
+
+</body>
+</html>
