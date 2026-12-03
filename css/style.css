@@ -1,56 +1,379 @@
-/* Estas são as cores iniciais. Depois, o grupo pode escolher outras. */
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap');
+
 :root {
-    --cor-principal: #24496b;
-    --cor-fundo: #f4f6f8;
-    --cor-texto: #222222;
-    --cor-borda: #d7dde3;
-  }
-   
-  /* Deixa os elementos com um tamanho organizado e usa uma fonte simples. */
-  * { box-sizing: border-box; }
-  body {
+    --roxo: #7046a8;
+    --roxo-escuro: #503078;
+    --lilas: #eee5fa;
+    --rosa: #f8e6f0;
+    --fundo: #faf8fd;
+    --texto: #30283b;
+    --cinza: #746d7d;
+    --branco: #ffffff;
+    --borda: #e8e0ef;
+}
+
+* {
+    box-sizing: border-box;
     margin: 0;
-    font-family: Arial, sans-serif;
-    color: var(--cor-texto);
-    background: var(--cor-fundo);
-  }
-  header {
-    background: var(--cor-principal);
+    padding: 0;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+    min-height: 100vh;
+}
+
+.cabecalho {
+    background: var(--branco);
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 1px solid var(--borda);
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    background: var(--lilas);
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    font-size: 27px;
+}
+
+.marca h1 {
+    color: var(--roxo-escuro);
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.marca p {
+    color: var(--cinza);
+    font-size: 13px;
+}
+
+.link-admin {
+    background: var(--roxo);
     color: white;
-    padding: 18px;
-  }
-  main {
-    width: min(1000px, 94%);
-    margin: 24px auto;
-  }
-  section, .cartao {
+    padding: 11px 19px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.link-admin:hover,
+#buscar:hover {
+    background: var(--roxo-escuro);
+    transform: translateY(-2px);
+}
+
+main {
+    width: 86%;
+    max-width: 1200px;
+    margin: 35px auto;
+}
+
+.apresentacao {
+    background: linear-gradient(120deg, #7046a8, #a47bd0);
+    color: white;
+    padding: 55px 7%;
+    border-radius: 25px;
+    margin-bottom: 35px;
+    box-shadow: 0 12px 30px #7046a822;
+}
+
+.etiqueta {
+    display: inline-block;
+    color: var(--roxo);
+    background: var(--lilas);
+    padding: 6px 12px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.apresentacao .etiqueta {
+    color: white;
+    background: #ffffff30;
+}
+
+.apresentacao h2 {
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.15;
+    margin: 18px 0 12px;
+    font-weight: 800;
+}
+
+.apresentacao p {
+    font-size: 16px;
+    opacity: 0.95;
+}
+
+.pesquisa {
     background: white;
-    border: 1px solid var(--cor-borda);
-    border-radius: 8px;
-    padding: 16px;
-    margin-bottom: 16px;
-  }
-  label { display: block; margin: 10px 0 5px; font-weight: bold; }
-  input, select, textarea {
-    width: 100%; padding: 10px; border: 1px solid var(--cor-borda);
-    border-radius: 5px; font: inherit;
-  }
-  button, .botao {
-    padding: 10px 14px; border: 0; border-radius: 5px;
-    background: var(--cor-principal); color: white; cursor: pointer;
-    margin-top: 8px;
-  }
-  button.secundario { background: #657786; }
-  button.perigo { background: #a83232; }
-  .livros { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 14px; }
-  .mensagem { padding: 10px; margin: 10px 0; border-radius: 5px; background: #eaf2f8; }
-  .oculto { display: none; }
-  table { width: 100%; border-collapse: collapse; background: white; }
-  th, td { padding: 9px; border: 1px solid var(--cor-borda); text-align: left; }
-  th { background: #e8eef4; }
-  @media (max-width: 600px) {
-    header { padding: 12px; }
-    main { width: 96%; }
-    table { font-size: 12px; }
-  }
-  
+    padding: 28px;
+    border: 1px solid var(--borda);
+    border-radius: 20px;
+    margin-bottom: 45px;
+}
+
+.pesquisa h2,
+.titulo-acervo h2 {
+    font-size: 23px;
+    color: var(--roxo-escuro);
+    margin: 8px 0;
+}
+
+.pesquisa > p {
+    color: var(--cinza);
+    margin-bottom: 17px;
+}
+
+.barra-pesquisa {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.barra-pesquisa input {
+    flex: 1;
+    min-width: 200px;
+    padding: 14px;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.barra-pesquisa input:focus {
+    border-color: var(--roxo);
+    box-shadow: 0 0 0 3px #7046a81c;
+}
+
+#buscar,
+.botao-limpar {
+    border: none;
+    padding: 13px 20px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#buscar {
+    color: white;
+    background: var(--roxo);
+}
+
+.botao-limpar {
+    color: var(--roxo-escuro);
+    background: var(--lilas);
+}
+
+.botao-limpar:hover {
+    background: #dfd0f1;
+}
+
+.mensagem {
+    margin-top: 15px;
+    font-size: 14px;
+    color: var(--cinza);
+}
+
+.titulo-acervo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.icone-acervo {
+    background: var(--rosa);
+    padding: 13px;
+    border-radius: 14px;
+    font-size: 25px;
+}
+
+.livros {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+    gap: 22px;
+}
+
+.livro-card {
+    background: white;
+    border: 1px solid var(--borda);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: 0.25s;
+    box-shadow: 0 5px 16px #35204d0a;
+}
+
+.livro-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px #35204d18;
+}
+
+.capa-livro {
+    height: 155px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #eee5fa, #f8e6f0);
+}
+
+.capa-icone {
+    font-size: 48px;
+}
+
+.capa-texto {
+    color: var(--roxo-escuro);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.conteudo-livro {
+    padding: 19px;
+}
+
+.categoria-livro {
+    display: inline-block;
+    color: var(--roxo);
+    background: var(--lilas);
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.conteudo-livro h3 {
+    color: var(--roxo-escuro);
+    font-size: 19px;
+    margin: 12px 0 8px;
+    line-height: 1.3;
+}
+
+.autor-livro,
+.ano-livro,
+.descricao-livro {
+    color: var(--cinza);
+    font-size: 13px;
+    margin-top: 9px;
+    line-height: 1.5;
+}
+
+.descricao-livro {
+    min-height: 40px;
+}
+
+.disponibilidade {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    border-top: 1px solid var(--borda);
+    margin-top: 17px;
+    padding-top: 13px;
+    font-size: 12px;
+}
+
+.disponibilidade strong {
+    color: var(--texto);
+}
+
+.disponivel {
+    color: #218653;
+    background: #e5f7ed;
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-weight: 800;
+}
+
+.indisponivel {
+    color: #b64b56;
+    background: #fdebed;
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-weight: 800;
+}
+
+.vazio {
+    background: white;
+    border: 1px dashed var(--borda);
+    border-radius: 18px;
+    padding: 35px;
+    text-align: center;
+    color: var(--cinza);
+    grid-column: 1 / -1;
+}
+
+footer {
+    text-align: center;
+    padding: 28px 15px;
+    background: white;
+    border-top: 1px solid var(--borda);
+    color: var(--roxo-escuro);
+}
+
+footer p {
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+footer span {
+    color: var(--cinza);
+    font-size: 13px;
+}
+
+@media (max-width: 650px) {
+    .cabecalho {
+        padding: 15px 5%;
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    main {
+        width: 90%;
+        margin: 22px auto;
+    }
+
+    .apresentacao {
+        padding: 38px 25px;
+    }
+
+    .pesquisa {
+        padding: 20px;
+    }
+
+    .barra-pesquisa {
+        flex-direction: column;
+    }
+
+    .barra-pesquisa input,
+    #buscar,
+    .botao-limpar {
+        width: 100%;
+    }
+
+    .livros {
+        grid-template-columns: 1fr;
+    }
+}
