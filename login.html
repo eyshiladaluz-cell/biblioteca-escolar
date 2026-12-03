@@ -1,32 +1,43 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Administrador | Biblioteca</title>
+
+    <title>Administrador | Biblioteca Escolar</title>
+
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body class="pagina-login">
 
     <main class="login-container">
+
         <section class="login-card">
 
             <div class="login-icone">📚</div>
 
             <h1>Biblioteca Escolar</h1>
-            <p class="login-subtitulo">Painel administrativo</p>
+
+            <p class="login-subtitulo">
+                Painel administrativo
+            </p>
 
             <div class="login-divisor"></div>
 
             <h2>Bem-vindo(a)!</h2>
+
             <p class="login-descricao">
                 Entre com seus dados para gerenciar a biblioteca.
             </p>
 
+            <!-- FORMULÁRIO DE LOGIN -->
             <form id="form-login">
 
                 <label for="email">E-mail</label>
+
                 <input
                     id="email"
                     type="email"
@@ -35,6 +46,7 @@
                 >
 
                 <label for="senha">Senha</label>
+
                 <input
                     id="senha"
                     type="password"
@@ -48,10 +60,27 @@
 
             </form>
 
-            <p id="mensagem-login" class="mensagem"
-               aria-live="polite"></p>
+            <!-- RECUPERAÇÃO DE SENHA -->
+            <a
+                href="#"
+                id="esqueci-senha"
+                class="voltar-catalogo"
+            >
+                Esqueci minha senha
+            </a>
 
-            <a class="voltar-catalogo" href="index.html">
+            <!-- MENSAGENS DO LOGIN -->
+            <p
+                id="mensagem-login"
+                class="mensagem"
+                aria-live="polite"
+            ></p>
+
+            <!-- VOLTAR AO CATÁLOGO -->
+            <a
+                href="index.html"
+                class="voltar-catalogo"
+            >
                 ← Voltar ao catálogo público
             </a>
 
@@ -60,10 +89,14 @@
         <footer class="login-footer">
             Biblioteca Escolar Online © 2026
         </footer>
+
     </main>
 
+    <!-- SUPABASE -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
     <script src="js/config.js"></script>
+
     <script src="js/login.js"></script>
 
 </body>

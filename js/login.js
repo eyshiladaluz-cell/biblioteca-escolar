@@ -30,3 +30,35 @@ formLogin.addEventListener('submit', async evento => {
  
   window.location.href = 'admin.html';
 });
+
+
+// Recuperação de senha
+const linkEsqueciSenha = document.getElementById("esqueci-senha");
+
+if (linkEsqueciSenha) {
+    linkEsqueciSenha.addEventListener("click", async (evento) => {
+        evento.preventDefault();
+
+        const email = document.getElementById("email").value.trim();
+        const mensagem = document.getElementById("mensagem-login");
+
+        if (!email) {
+            mensagem.textContent = "Digite seu e-mail antes de solicitar a recuperação.";
+            return;
+        }
+
+        mensagem.textContent = "Enviando e-mail de recuperação...";
+
+        const { error } = await db.auth.resetPasswordForEmail(email, {
+            redirectTo: `${window.location.origin}/redefinir-senha.html`
+        });
+
+        if (error) {
+            mensagem.textContent = "Não foi possível enviar: " + error.message;
+            return;
+        }
+
+        mensagem.textContent =
+            "Se o e-mail estiver cadastrado, você receberá um link para redefinir sua senha.";
+    });
+}

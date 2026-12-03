@@ -1,63 +1,56 @@
-const formRedefinir =
-  document.getElementById('form-redefinir');
 
-const mensagemRedefinir =
-  document.getElementById('mensagem-redefinir');
+const formularioSenha = document.getElementById("form-nova-senha");
+const campoNovaSenha = document.getElementById("nova-senha");
+const campoConfirmarSenha = document.getElementById("confirmar-senha");
+const mensagemSenha = document.getElementById("mensagem-senha");
 
-formRedefinir.style.display = 'none';
+let sessaoRecuperacaoValida = false;
 
-let linkValido = false;
-
-mensagemRedefinir.textContent =
-  'Aguardando validação do link de recuperação...';
-
+// Aguarda a confirmação de que o link de recuperação foi aberto.
 db.auth.onAuthStateChange((evento) => {
-  if (evento === 'PASSWORD_RECOVERY') {
-    linkValido = true;
-
-    formRedefinir.style.display = 'block';
-
-    mensagemRedefinir.textContent =
-      'Agora você pode criar uma nova senha.';
-  }
+    if (evento === "PASSWORD_RECOVERY") {
+        sessaoRecuperacaoValida = true;
+        mensagemSenha.textContent = "Link confirmado. Você já pode cadastrar sua nova senha.";
+    }
 });
 
-formRedefinir.addEventListener('submit', async evento => {
-  evento.preventDefault();
+formularioSenha.addEventListener("submit", async (evento) => {
+    evento.preventDefault();
 
-  if (!linkValido) {
-    mensagemRedefinir.textContent =
-      'Abra o link de recuperação enviado ao seu e-mail.';
-    return;
-  }
+    const senha = campoNovaSenha.value;
+    const confirmacao = campoConfirmarSenha.value;
 
-  const senha =
-    document.getElementById('nova-senha').value;
+    if (senha.length < 8) {
+        mensagemSenha.textContent = "A senha precisa ter pelo menos 8 caracteres.";
+        return;
+    }
 
-  const confirmar =
-    document.getElementById('confirmar-senha').value;
+    if (senha !== confirmacao) {
+        mensagemSenha.textContent = "As senhas não são iguais.";
+        return;
+    }
 
-  if (senha !== confirmar) {
-    mensagemRedefinir.textContent =
-      'As senhas não são iguais.';
-    return;
-  }
+    if (!sessaoRecuperacaoValida) {
+        mensagemSenha.textContent =
+            "Abra primeiro o link de recuperação recebido no seu e-mail.";
+        return;
+    }
 
-  const { error } = await db.auth.updateUser({
-    password: senha
-  });
+    mensagemSenha.textContent = "Salvando nova senha...";
 
-  if (error) {
-    mensagemRedefinir.textContent =
-      'Não foi possível alterar a senha. Tente novamente.';
-    return;
-  }
+    const { error } = await db.auth.updateUser({
+        password: senha
+    });
 
-  mensagemRedefinir.textContent =
-    'Senha alterada com sucesso! Volte ao login.';
+    if (error) {
+        mensagemSenha.textContent = "Erro ao atualizar a senha: " + error.message;
+        return;
+    }
 
-  formRedefinir.reset();
-  formRedefinir.style.display = 'none';
+    mensagemSenha.textContent =
+        "Senha alterada com sucesso! Você será direcionado ao login.";
 
-  await db.auth.signOut();
+    setTimeout(() => {
+        window.location.href = "login.html";
+    }, 2500);
 });
